@@ -1,0 +1,114 @@
+-- FULLSCREEN LOADING SCREEN (ZyzumeScript Rainbow Version)
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.ResetOnSpawn = false
+
+local Frame = Instance.new("Frame")
+local UIGradient = Instance.new("UIGradient")
+local TextLabel = Instance.new("TextLabel")
+local LoadingBarBG = Instance.new("Frame")
+local LoadingBar = Instance.new("Frame")
+local PercentLabel = Instance.new("TextLabel")
+
+-- Fullscreen Background
+Frame.Parent = ScreenGui
+Frame.BackgroundColor3 = Color3.fromRGB(255, 0, 0) -- fallback solid red
+Frame.Size = UDim2.new(1, 0, 1, 0)
+Frame.Position = UDim2.new(0, 0, 0, 0)
+
+-- Gradient (rainbow base)
+UIGradient.Parent = Frame
+
+-- Title Text
+TextLabel.Parent = Frame
+TextLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+TextLabel.Position = UDim2.new(0.5, 0, 0.35, 0)
+TextLabel.Size = UDim2.new(0.6, 0, 0.1, 0)
+TextLabel.Text = "ZyzumeScript Loading..."
+TextLabel.Font = Enum.Font.FredokaOne
+TextLabel.TextScaled = true
+TextLabel.TextColor3 = Color3.fromRGB(255,255,255)
+
+-- Rainbow Gradient for Text
+local TextGradient = Instance.new("UIGradient")
+TextGradient.Parent = TextLabel
+TextGradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255,0,0)),
+    ColorSequenceKeypoint.new(0.2, Color3.fromRGB(255,255,0)),
+    ColorSequenceKeypoint.new(0.4, Color3.fromRGB(0,255,0)),
+    ColorSequenceKeypoint.new(0.6, Color3.fromRGB(0,255,255)),
+    ColorSequenceKeypoint.new(0.8, Color3.fromRGB(0,0,255)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(255,0,255))
+}
+TextGradient.Rotation = 0
+
+-- Loading Bar BG
+LoadingBarBG.Parent = Frame
+LoadingBarBG.AnchorPoint = Vector2.new(0.5, 0.5)
+LoadingBarBG.Position = UDim2.new(0.5, 0, 0.6, 0)
+LoadingBarBG.Size = UDim2.new(0.6, 0, 0.05, 0)
+LoadingBarBG.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+LoadingBarBG.BorderSizePixel = 0
+Instance.new("UICorner", LoadingBarBG).CornerRadius = UDim.new(0, 10)
+
+-- Loading Fill
+LoadingBar.Parent = LoadingBarBG
+LoadingBar.Size = UDim2.new(0, 0, 1, 0)
+LoadingBar.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+LoadingBar.BorderSizePixel = 0
+Instance.new("UICorner", LoadingBar).CornerRadius = UDim.new(0, 10)
+
+-- Percent Text
+PercentLabel.Parent = Frame
+PercentLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+PercentLabel.Position = UDim2.new(0.5, 0, 0.7, 0)
+PercentLabel.Size = UDim2.new(0.3, 0, 0.08, 0)
+PercentLabel.Text = "0%"
+PercentLabel.Font = Enum.Font.FredokaOne
+PercentLabel.TextScaled = true
+PercentLabel.TextColor3 = Color3.fromRGB(255,255,255)
+
+-- Rainbow Background Animation
+task.spawn(function()
+    while true do
+        for hue = 0, 1, 0.01 do
+            local color1 = Color3.fromHSV(hue, 1, 1)
+            local color2 = Color3.fromHSV((hue + 0.2) % 1, 1, 1)
+            UIGradient.Color = ColorSequence.new{
+                ColorSequenceKeypoint.new(0, color1),
+                ColorSequenceKeypoint.new(1, color2)
+            }
+
+            -- Rainbow loading bar
+            LoadingBar.BackgroundColor3 = color1
+
+            task.wait(0.05)
+        end
+    end
+end)
+
+-- Rainbow Text Animation
+task.spawn(function()
+    while true do
+        for i = 0, 360, 5 do
+            TextGradient.Rotation = i
+            task.wait(0.05)
+        end
+    end
+end)
+
+-- Mabagal na Loading (100s total)
+task.spawn(function()
+    for i = 1, 100 do
+        LoadingBar.Size = UDim2.new(i/100, 0, 1, 0)
+        PercentLabel.Text = i.."%"
+        task.wait(1) -- bawat step = 1 segundo
+    end
+
+    -- Pagdating sa 100%
+    LoadingBar.Size = UDim2.new(1, 0, 1, 0)
+    PercentLabel.Text = "100%"
+    TextLabel.Text = "✅ Finished! Welcome ZyzumeScript"
+    TextLabel.Size = UDim2.new(0.8, 0, 0.15, 0) -- mas malaki
+end)
